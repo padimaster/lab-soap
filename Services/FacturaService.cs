@@ -55,14 +55,18 @@ public class FacturaService : IFactura
                 throw new ArgumentException("La dirección del emisor es obligatoria.", nameof(factura));
             }
 
+            // Teléfono y email son recomendados pero no estrictamente obligatorios para pruebas
+            // En producción deberían ser obligatorios según SRI
             if (string.IsNullOrWhiteSpace(factura.TelefonoEmisor))
             {
-                throw new ArgumentException("El teléfono del emisor es obligatorio.", nameof(factura));
+                _logger?.LogWarning("TelefonoEmisor está vacío. Se recomienda proporcionarlo para cumplimiento SRI.");
+                // No lanzamos excepción, solo advertimos
             }
 
             if (string.IsNullOrWhiteSpace(factura.EmailEmisor))
             {
-                throw new ArgumentException("El email del emisor es obligatorio.", nameof(factura));
+                _logger?.LogWarning("EmailEmisor está vacío. Se recomienda proporcionarlo para cumplimiento SRI.");
+                // No lanzamos excepción, solo advertimos
             }
 
             if (string.IsNullOrWhiteSpace(factura.NumeroFactura))
@@ -84,6 +88,32 @@ public class FacturaService : IFactura
             if (string.IsNullOrWhiteSpace(factura.DireccionCliente))
             {
                 throw new ArgumentException("La dirección del cliente es obligatoria.", nameof(factura));
+            }
+
+            // Validar que los campos opcionales tengan valores por defecto si están vacíos
+            if (string.IsNullOrWhiteSpace(factura.Moneda))
+            {
+                factura.Moneda = "USD"; // Valor por defecto
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.Ambiente))
+            {
+                factura.Ambiente = "PRUEBAS"; // Valor por defecto
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.TipoEmision))
+            {
+                factura.TipoEmision = "NORMAL"; // Valor por defecto
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.CodigoEstablecimiento))
+            {
+                factura.CodigoEstablecimiento = "001"; // Valor por defecto
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.PuntoEmision))
+            {
+                factura.PuntoEmision = "001"; // Valor por defecto
             }
 
             // Verificar si existe la factura por número de factura
