@@ -48,17 +48,31 @@ Este directorio contiene archivos de ejemplo para probar el servicio SOAP Ventas
 
 ### 1. RegistrarFactura
 
-**Descripción**: Registra una nueva factura con su detalle, o agrega un detalle a una factura existente.
+**Descripción**: Registra una nueva factura con su detalle, o agrega un detalle a una factura existente. 
+Adaptado para facturación ecuatoriana según requisitos del SRI (Servicio de Rentas Internas).
 
 **Request Example**:
 - Ver archivo: `RegistrarFactura_Request.xml`
 - Ver archivo: `RegistrarFactura_Request_AgregarDetalle.xml` (para agregar detalle a factura existente)
 
 **Parámetros**:
-- `factura`: Objeto FacturaDTO con Id, Numero, Cliente, Fecha
-- `detalle`: Objeto DetalleDTO con Producto, Cantidad, PrecioUnitario
+- `factura`: Objeto FacturaDTO con:
+  - **Emisor**: RucEmisor, RazonSocialEmisor, DireccionEmisor
+  - **Cliente**: RucCliente, NombreCliente, DireccionCliente
+  - **Factura**: NumeroFactura (formato: 001-001-000000001), FechaEmision, FormaPago
+  - **Totales**: Subtotal, Iva, Total (se calculan automáticamente)
+- `detalle`: Objeto DetalleDTO con:
+  - CodigoProducto, Descripcion, Cantidad, PrecioUnitario
+  - Descuento, PorcentajeIva (12% por defecto en Ecuador)
+  - Subtotal, ValorIva, Total (se calculan automáticamente)
 
-**Response**: String con mensaje de confirmación
+**Características**:
+- ✅ Cálculo automático de subtotales, IVA (12%) y totales
+- ✅ Validación de RUC del emisor y cliente (obligatorios)
+- ✅ Formato de número de factura ecuatoriano (001-001-000000001)
+- ✅ Identificación por número de factura (no por ID)
+
+**Response**: String con mensaje de confirmación incluyendo el total calculado
 
 ### 2. ConsultarFacturas
 
