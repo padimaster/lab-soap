@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" 
+               xmlns:tem="http://tempuri.org/">
+   <soap:Header/>
+   <soap:Body>
+      <tem:RegistrarFactura>
+         <tem:factura>
+            <tem:Id>1</tem:Id>
+            <tem:Numero>FAC-2024-001</tem:Numero>
+            <tem:Cliente>Empresa ABC S.A.</tem:Cliente>
+            <tem:Fecha>2024-01-15T10:30:00</tem:Fecha>
+         </tem:factura>
+         <tem:detalle>
+            <tem:Producto>Laptop Dell XPS 15</tem:Producto>
+            <tem:Cantidad>2</tem:Cantidad>
+            <tem:PrecioUnitario>1500.00</tem:PrecioUnitario>
+         </tem:detalle>
+      </tem:RegistrarFactura>
+   </soap:Body>
+</soap:Envelope>
+
