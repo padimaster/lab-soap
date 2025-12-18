@@ -1,5 +1,5 @@
 using System.ServiceModel;
-using VentasSOAP.Models;
+using VentasSOAP.DTOs;
 
 namespace VentasSOAP.Services;
 
@@ -7,9 +7,9 @@ namespace VentasSOAP.Services;
 public interface IFactura
 {
     [OperationContract]
-    string RegistrarFactura(Factura factura, Detalle detalle);
+    string RegistrarFactura(FacturaDTO factura, DetalleDTO detalle);
 
     [OperationContract]
-    List<FacturaCompleta> ConsultarFacturas();
+    List<FacturaCompletaDTO> ConsultarFacturas();
 }
 
