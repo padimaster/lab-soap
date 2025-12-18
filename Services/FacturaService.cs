@@ -6,14 +6,19 @@ namespace VentasSOAP.Services;
 public class FacturaService : IFactura
 {
     private readonly IFacturaRepository _repository;
+    private readonly ILogger<FacturaService>? _logger;
 
-    public FacturaService(IFacturaRepository repository)
+    public FacturaService(IFacturaRepository repository, ILogger<FacturaService>? logger = null)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _logger = logger;
     }
 
     public string RegistrarFactura(FacturaDTO factura, DetalleDTO detalle)
     {
+        _logger?.LogInformation("RegistrarFactura llamado con factura: {NumeroFactura}, detalle: {CodigoProducto}", 
+            factura?.NumeroFactura ?? "null", detalle?.CodigoProducto ?? "null");
+        
         try
         {
             // Validar datos de entrada
@@ -86,8 +91,9 @@ public class FacturaService : IFactura
         }
         catch (Exception ex)
         {
+            _logger?.LogError(ex, "Error al registrar factura: {Message}", ex.Message);
             // Para otros errores, lanzar una excepción más descriptiva
-            throw new InvalidOperationException($"Error al registrar factura: {ex.Message}. Detalles: {ex.InnerException?.Message ?? "N/A"}", ex);
+            throw new InvalidOperationException($"Error al registrar factura: {ex.Message}. Detalles: {ex.InnerException?.Message ?? "N/A"}. StackTrace: {ex.StackTrace}", ex);
         }
     }
 

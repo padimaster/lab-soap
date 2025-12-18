@@ -7,14 +7,17 @@ using VentasSOAP.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Add logging
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.SetMinimumLevel(LogLevel.Debug);
+
 // Add services to the container
 builder.Services.AddServiceModelServices();
 builder.Services.AddServiceModelMetadata();
 builder.Services.AddSingleton<IFacturaRepository, FacturaRepository>();
 builder.Services.AddSingleton<IFactura, FacturaService>();
 
-// Add ServiceDebugBehavior for exception details
-builder.Services.AddSingleton<CoreWCF.Description.ServiceDebugBehavior>();
 
 var app = builder.Build();
 
@@ -25,7 +28,11 @@ var app = builder.Build();
 
 app.UseServiceModel(serviceBuilder =>
 {
-    serviceBuilder.AddService<FacturaService>();
+    serviceBuilder.AddService<FacturaService>(options =>
+    {
+        // Enable exception details in faults for debugging
+        options.DebugBehavior.IncludeExceptionDetailInFaults = true;
+    });
     
     var basicHttpBinding = new CoreWCF.BasicHttpBinding();
     serviceBuilder.AddServiceEndpoint<FacturaService, IFactura>(
@@ -36,10 +43,6 @@ app.UseServiceModel(serviceBuilder =>
     var serviceMetadataBehavior = app.Services.GetRequiredService<ServiceMetadataBehavior>();
     serviceMetadataBehavior.HttpGetEnabled = true;
     serviceMetadataBehavior.HttpsGetEnabled = true;
-    
-    // Enable exception details in faults for debugging
-    var serviceDebugBehavior = app.Services.GetRequiredService<CoreWCF.Description.ServiceDebugBehavior>();
-    serviceDebugBehavior.IncludeExceptionDetailInFaults = true;
 });
 
 app.Run();
