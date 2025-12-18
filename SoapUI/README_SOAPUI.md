@@ -14,7 +14,23 @@ Este directorio contiene archivos de ejemplo para probar el servicio SOAP Ventas
 
 ## Pasos para Configurar SoapUI
 
-### Opción 1: Importar desde WSDL (Recomendado)
+### Opción 0: Importar Proyecto SoapUI (Más Rápido) ⭐
+
+1. Asegúrate de que el servicio esté corriendo: `dotnet run`
+2. Abre SoapUI
+3. Clic en **File > Open Project**
+4. Selecciona el archivo: `VentasSOAP-soapui-project.xml`
+5. El proyecto se cargará con todas las operaciones y requests preconfigurados
+6. Ajusta el endpoint si tu puerto es diferente (por defecto: `http://localhost:5236/FacturaService.svc`)
+7. ¡Listo! Puedes ejecutar los tests directamente
+
+**Ventajas**:
+- ✅ No necesitas configurar nada manualmente
+- ✅ Incluye todos los requests de ejemplo
+- ✅ Incluye un Test Suite con casos de prueba
+- ✅ Listo para usar inmediatamente
+
+### Opción 1: Importar desde WSDL (Recomendado si no usas el proyecto)
 
 **IMPORTANTE**: Asegúrate de que el servicio esté corriendo antes de importar el WSDL.
 

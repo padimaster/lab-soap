@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project xmlns:con="http://eviware.com/soapui/config" activeEnvironment="Default" name="VentasSOAP" resourceRoot="" soapui-version="5.7.0" abortOnError="false" runType="SEQUENTIAL" id="VentasSOAP-Project">
+  <con:settings>
+    <con:setting id="com.eviware.soapui.impl.wsdl.WsdlProject@use-wsdl-endpoint">true</con:setting>
+  </con:settings>
+  <con:interface xsi:type="con:WsdlInterface" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bindingName="{http://tempuri.org/}BasicHttpBinding_IFactura" name="IFactura" type="wsdl" wsaVersion="NONE" soapVersion="1.1" id="IFactura-WSDL" definition="http://localhost:5236/FacturaService.svc?wsdl">
+    <con:description/>
+    <con:definitionCache/>
+    <con:endpoints>
+      <con:endpoint>http://localhost:5236/FacturaService.svc</con:endpoint>
+    </con:endpoints>
+    <con:operation id="RegistrarFactura-Operation" isOneWay="false" action="http://tempuri.org/IFactura/RegistrarFactura" name="RegistrarFactura" bindingOperationName="RegistrarFactura" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="RegistrarFactura-Request" name="RegistrarFactura Request">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>http://localhost:5236/FacturaService.svc</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soap:Header/>
+   <soap:Body>
+      <tem:RegistrarFactura>
+         <tem:factura>
+            <tem:RucEmisor>0991234567001</tem:RucEmisor>
+            <tem:RazonSocialEmisor>EMPRESA EJEMPLO S.A.</tem:RazonSocialEmisor>
+            <tem:DireccionEmisor>Av. Principal 123, Quito, Pichincha</tem:DireccionEmisor>
+            <tem:RucCliente>1712345678001</tem:RucCliente>
+            <tem:NombreCliente>CLIENTE EJEMPLO CÍA. LTDA.</tem:NombreCliente>
+            <tem:DireccionCliente>Calle Secundaria 456, Guayaquil, Guayas</tem:DireccionCliente>
+            <tem:NumeroFactura>001-001-000000001</tem:NumeroFactura>
+            <tem:FechaEmision>2024-01-15T10:30:00</tem:FechaEmision>
+            <tem:FormaPago>Transferencia</tem:FormaPago>
+            <tem:Subtotal>0</tem:Subtotal>
+            <tem:Iva>0</tem:Iva>
+            <tem:Total>0</tem:Total>
+         </tem:factura>
+         <tem:detalle>
+            <tem:CodigoProducto>PROD-001</tem:CodigoProducto>
+            <tem:Descripcion>Laptop Dell XPS 15 - Intel i7, 16GB RAM, 512GB SSD</tem:Descripcion>
+            <tem:Cantidad>2</tem:Cantidad>
+            <tem:PrecioUnitario>1500.00</tem:PrecioUnitario>
+            <tem:Descuento>0</tem:Descuento>
+            <tem:Subtotal>0</tem:Subtotal>
+            <tem:PorcentajeIva>15.00</tem:PorcentajeIva>
+            <tem:ValorIva>0</tem:ValorIva>
+            <tem:Total>0</tem:Total>
+         </tem:detalle>
+      </tem:RegistrarFactura>
+   </soap:Body>
+</soap:Envelope>]]></con:request>
+        <con:assertion type="SOAP Response" id="SOAP-Response-Assertion"/>
+        <con:assertion type="Schema Compliance" id="Schema-Compliance-Assertion"/>
+        <con:assertion type="SOAP Fault" id="SOAP-Fault-Assertion"/>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IFactura/RegistrarFactura"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+      <con:call id="RegistrarFactura-AgregarDetalle" name="RegistrarFactura - Agregar Detalle">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>http://localhost:5236/FacturaService.svc</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soap:Header/>
+   <soap:Body>
+      <tem:RegistrarFactura>
+         <tem:factura>
+            <tem:RucEmisor>0991234567001</tem:RucEmisor>
+            <tem:RazonSocialEmisor>EMPRESA EJEMPLO S.A.</tem:RazonSocialEmisor>
+            <tem:DireccionEmisor>Av. Principal 123, Quito, Pichincha</tem:DireccionEmisor>
+            <tem:RucCliente>1712345678001</tem:RucCliente>
+            <tem:NombreCliente>CLIENTE EJEMPLO CÍA. LTDA.</tem:NombreCliente>
+            <tem:DireccionCliente>Calle Secundaria 456, Guayaquil, Guayas</tem:DireccionCliente>
+            <tem:NumeroFactura>001-001-000000001</tem:NumeroFactura>
+            <tem:FechaEmision>2024-01-15T10:30:00</tem:FechaEmision>
+            <tem:FormaPago>Transferencia</tem:FormaPago>
+            <tem:Subtotal>0</tem:Subtotal>
+            <tem:Iva>0</tem:Iva>
+            <tem:Total>0</tem:Total>
+         </tem:factura>
+         <tem:detalle>
+            <tem:CodigoProducto>PROD-002</tem:CodigoProducto>
+            <tem:Descripcion>Mouse Inalámbrico Logitech MX Master 3</tem:Descripcion>
+            <tem:Cantidad>5</tem:Cantidad>
+            <tem:PrecioUnitario>45.50</tem:PrecioUnitario>
+            <tem:Descuento>5.00</tem:Descuento>
+            <tem:Subtotal>0</tem:Subtotal>
+            <tem:PorcentajeIva>15.00</tem:PorcentajeIva>
+            <tem:ValorIva>0</tem:ValorIva>
+            <tem:Total>0</tem:Total>
+         </tem:detalle>
+      </tem:RegistrarFactura>
+   </soap:Body>
+</soap:Envelope>]]></con:request>
+        <con:assertion type="SOAP Response" id="SOAP-Response-Assertion"/>
+        <con:assertion type="Schema Compliance" id="Schema-Compliance-Assertion"/>
+        <con:assertion type="SOAP Fault" id="SOAP-Fault-Assertion"/>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IFactura/RegistrarFactura"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="ConsultarFacturas-Operation" isOneWay="false" action="http://tempuri.org/IFactura/ConsultarFacturas" name="ConsultarFacturas" bindingOperationName="ConsultarFacturas" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="ConsultarFacturas-Request" name="ConsultarFacturas Request">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>http://localhost:5236/FacturaService.svc</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soap:Header/>
+   <soap:Body>
+      <tem:ConsultarFacturas/>
+   </soap:Body>
+</soap:Envelope>]]></con:request>
+        <con:assertion type="SOAP Response" id="SOAP-Response-Assertion"/>
+        <con:assertion type="Schema Compliance" id="Schema-Compliance-Assertion"/>
+        <con:assertion type="SOAP Fault" id="SOAP-Fault-Assertion"/>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IFactura/ConsultarFacturas"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+    </con:operation>
+  </con:interface>
+  <con:testSuite id="TestSuite-VentasSOAP" name="Test Suite VentasSOAP">
+    <con:settings/>
+    <con:runType>SEQUENTIAL</con:runType>
+    <con:testCase id="TestCase-RegistrarFactura" failOnError="true" failTestCaseOnErrors="true" keepSession="false" name="Test Case: Registrar Factura" searchProperties="true">
+      <con:settings/>
+      <con:testStep type="request" id="Step-RegistrarFactura" name="Registrar Factura Nueva">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" method="RegistrarFactura" name="Registrar Factura Nueva">
+          <con:interface>IFactura</con:interface>
+          <con:operation>RegistrarFactura</con:operation>
+          <con:request>RegistrarFactura Request</con:request>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IFactura/RegistrarFactura"/>
+          <con:wsrmConfig version="1.2"/>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="request" id="Step-AgregarDetalle" name="Agregar Detalle a Factura">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" method="RegistrarFactura" name="Agregar Detalle a Factura">
+          <con:interface>IFactura</con:interface>
+          <con:operation>RegistrarFactura</con:operation>
+          <con:request>RegistrarFactura - Agregar Detalle</con:request>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IFactura/RegistrarFactura"/>
+          <con:wsrmConfig version="1.2"/>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="request" id="Step-ConsultarFacturas" name="Consultar Facturas">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" method="ConsultarFacturas" name="Consultar Facturas">
+          <con:interface>IFactura</con:interface>
+          <con:operation>ConsultarFacturas</con:operation>
+          <con:request>ConsultarFacturas Request</con:request>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IFactura/ConsultarFacturas"/>
+          <con:wsrmConfig version="1.2"/>
+        </con:config>
+      </con:testStep>
+      <con:properties/>
+    </con:testCase>
+  </con:testSuite>
+  <con:properties/>
+  <con:wssContainer/>
+  <con:oAuth2ProfileContainer/>
+  <con:oAuth1ProfileContainer/>
+  <con:sensitiveInformation/>
+</con:soapui-project>
+
