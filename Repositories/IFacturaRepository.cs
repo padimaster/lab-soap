@@ -4,10 +4,10 @@ namespace VentasSOAP.Repositories;
 
 public interface IFacturaRepository
 {
-    FacturaCompletaDTO? ObtenerPorId(int id);
+    FacturaCompletaDTO? ObtenerPorNumero(string numeroFactura);
     List<FacturaCompletaDTO> ObtenerTodas();
     void Agregar(FacturaCompletaDTO factura);
-    void AgregarDetalle(int facturaId, DetalleDTO detalle);
-    bool Existe(int id);
+    void AgregarDetallePorNumero(string numeroFactura, DetalleDTO detalle);
+    bool ExistePorNumero(string numeroFactura);
 }
 

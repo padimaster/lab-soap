@@ -5,15 +5,36 @@
    <soap:Body>
       <tem:RegistrarFactura>
          <tem:factura>
-            <tem:Id>1</tem:Id>
-            <tem:Numero>FAC-2024-001</tem:Numero>
-            <tem:Cliente>Empresa ABC S.A.</tem:Cliente>
-            <tem:Fecha>2024-01-15T10:30:00</tem:Fecha>
+            <!-- Información del Emisor -->
+            <tem:RucEmisor>0991234567001</tem:RucEmisor>
+            <tem:RazonSocialEmisor>EMPRESA EJEMPLO S.A.</tem:RazonSocialEmisor>
+            <tem:DireccionEmisor>Av. Principal 123, Quito, Pichincha</tem:DireccionEmisor>
+            
+            <!-- Información del Cliente -->
+            <tem:RucCliente>1712345678001</tem:RucCliente>
+            <tem:NombreCliente>CLIENTE EJEMPLO CÍA. LTDA.</tem:NombreCliente>
+            <tem:DireccionCliente>Calle Secundaria 456, Guayaquil, Guayas</tem:DireccionCliente>
+            
+            <!-- Información de la Factura -->
+            <tem:NumeroFactura>001-001-000000001</tem:NumeroFactura>
+            <tem:FechaEmision>2024-01-15T10:30:00</tem:FechaEmision>
+            <tem:FormaPago>Transferencia</tem:FormaPago>
+            
+            <!-- Totales (se calculan automáticamente) -->
+            <tem:Subtotal>0</tem:Subtotal>
+            <tem:Iva>0</tem:Iva>
+            <tem:Total>0</tem:Total>
          </tem:factura>
          <tem:detalle>
-            <tem:Producto>Laptop Dell XPS 15</tem:Producto>
+            <tem:CodigoProducto>PROD-001</tem:CodigoProducto>
+            <tem:Descripcion>Laptop Dell XPS 15 - Intel i7, 16GB RAM, 512GB SSD</tem:Descripcion>
             <tem:Cantidad>2</tem:Cantidad>
             <tem:PrecioUnitario>1500.00</tem:PrecioUnitario>
+            <tem:Descuento>0</tem:Descuento>
+            <tem:Subtotal>0</tem:Subtotal>
+            <tem:PorcentajeIva>12.00</tem:PorcentajeIva>
+            <tem:ValorIva>0</tem:ValorIva>
+            <tem:Total>0</tem:Total>
          </tem:detalle>
       </tem:RegistrarFactura>
    </soap:Body>

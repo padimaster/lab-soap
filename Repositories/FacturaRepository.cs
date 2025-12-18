@@ -11,9 +11,13 @@ public class FacturaRepository : IFacturaRepository
         _facturas = new List<FacturaCompletaDTO>();
     }
 
-    public FacturaCompletaDTO? ObtenerPorId(int id)
+    public FacturaCompletaDTO? ObtenerPorNumero(string numeroFactura)
     {
-        return _facturas.FirstOrDefault(f => f.Factura.Id == id);
+        if (string.IsNullOrWhiteSpace(numeroFactura))
+            return null;
+
+        return _facturas.FirstOrDefault(f => 
+            f.Factura.NumeroFactura.Equals(numeroFactura, StringComparison.OrdinalIgnoreCase));
     }
 
     public List<FacturaCompletaDTO> ObtenerTodas()
@@ -26,24 +30,38 @@ public class FacturaRepository : IFacturaRepository
         if (factura == null)
             throw new ArgumentNullException(nameof(factura));
 
+        if (string.IsNullOrWhiteSpace(factura.Factura.NumeroFactura))
+            throw new ArgumentException("El número de factura es obligatorio.", nameof(factura));
+
+        // Verificar que no exista una factura con el mismo número
+        if (ExistePorNumero(factura.Factura.NumeroFactura))
+            throw new InvalidOperationException($"Ya existe una factura con el número {factura.Factura.NumeroFactura}.");
+
         _facturas.Add(factura);
     }
 
-    public void AgregarDetalle(int facturaId, DetalleDTO detalle)
+    public void AgregarDetallePorNumero(string numeroFactura, DetalleDTO detalle)
     {
         if (detalle == null)
             throw new ArgumentNullException(nameof(detalle));
 
-        var factura = ObtenerPorId(facturaId);
+        if (string.IsNullOrWhiteSpace(numeroFactura))
+            throw new ArgumentException("El número de factura es obligatorio.", nameof(numeroFactura));
+
+        var factura = ObtenerPorNumero(numeroFactura);
         if (factura == null)
-            throw new InvalidOperationException($"La factura con ID {facturaId} no existe.");
+            throw new InvalidOperationException($"La factura con número {numeroFactura} no existe.");
 
         factura.Detalles.Add(detalle);
     }
 
-    public bool Existe(int id)
+    public bool ExistePorNumero(string numeroFactura)
     {
-        return _facturas.Any(f => f.Factura.Id == id);
+        if (string.IsNullOrWhiteSpace(numeroFactura))
+            return false;
+
+        return _facturas.Any(f => 
+            f.Factura.NumeroFactura.Equals(numeroFactura, StringComparison.OrdinalIgnoreCase));
     }
 }
 

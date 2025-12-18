@@ -25,14 +25,38 @@ public class FacturaService : IFactura
             return "Error: El detalle no puede ser nulo.";
         }
 
+        // Validaciones específicas para facturación ecuatoriana
+        if (string.IsNullOrWhiteSpace(factura.RucEmisor))
+        {
+            return "Error: El RUC del emisor es obligatorio.";
+        }
+
+        if (string.IsNullOrWhiteSpace(factura.NumeroFactura))
+        {
+            return "Error: El número de factura es obligatorio.";
+        }
+
+        if (string.IsNullOrWhiteSpace(factura.RucCliente))
+        {
+            return "Error: El RUC del cliente es obligatorio.";
+        }
+
         try
         {
-            // Verificar si existe la factura por ID
-            if (_repository.Existe(factura.Id))
+            // Verificar si existe la factura por número de factura
+            if (_repository.ExistePorNumero(factura.NumeroFactura))
             {
                 // Si existe, agregar el detalle a la factura existente
-                _repository.AgregarDetalle(factura.Id, detalle);
-                return $"Detalle agregado a la factura #{factura.Id} exitosamente.";
+                _repository.AgregarDetallePorNumero(factura.NumeroFactura, detalle);
+                
+                // Recalcular totales
+                var facturaExistente = _repository.ObtenerPorNumero(factura.NumeroFactura);
+                if (facturaExistente != null)
+                {
+                    facturaExistente.CalcularTotales();
+                }
+                
+                return $"Detalle agregado a la factura {factura.NumeroFactura} exitosamente.";
             }
             else
             {
@@ -42,8 +66,12 @@ public class FacturaService : IFactura
                     Factura = factura,
                     Detalles = new List<DetalleDTO> { detalle }
                 };
+                
+                // Calcular totales automáticamente
+                nuevaFactura.CalcularTotales();
+                
                 _repository.Agregar(nuevaFactura);
-                return $"Factura #{factura.Id} registrada exitosamente con el detalle.";
+                return $"Factura {factura.NumeroFactura} registrada exitosamente con el detalle. Total: ${factura.Total:F2}";
             }
         }
         catch (Exception ex)
