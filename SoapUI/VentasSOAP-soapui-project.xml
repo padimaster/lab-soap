@@ -3,7 +3,7 @@
   <con:settings>
     <con:setting id="com.eviware.soapui.impl.wsdl.WsdlProject@use-wsdl-endpoint">true</con:setting>
   </con:settings>
-  <con:interface xsi:type="con:WsdlInterface" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bindingName="{http://tempuri.org/}BasicHttpBinding_IFactura" name="IFactura" type="wsdl" wsaVersion="NONE" soapVersion="1.1" id="IFactura-WSDL" definition="http://localhost:5236/FacturaService.svc?wsdl">
+  <con:interface xsi:type="con:WsdlInterface" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bindingName="{http://tempuri.org/}BasicHttpBinding_IFactura" name="IFactura" type="wsdl" wsaVersion="NONE" id="IFactura-WSDL" definition="http://localhost:5236/FacturaService.svc?wsdl">
     <con:description/>
     <con:definitionCache/>
     <con:endpoints>
