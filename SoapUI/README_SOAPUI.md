@@ -4,21 +4,34 @@ Este directorio contiene archivos de ejemplo para probar el servicio SOAP Ventas
 
 ## Configuración del Servicio
 
-- **Endpoint Base**: `http://localhost:5000` o `https://localhost:5001`
-- **URL del Servicio**: `http://localhost:5000/FacturaService.svc`
-- **WSDL**: `http://localhost:5000/FacturaService.svc?wsdl`
+- **Endpoint Base HTTP**: `http://localhost:5236` (puerto por defecto en desarrollo)
+- **Endpoint Base HTTPS**: `https://localhost:7197` (puerto por defecto en desarrollo)
+- **URL del Servicio**: `http://localhost:5236/FacturaService.svc` o `https://localhost:7197/FacturaService.svc`
+- **WSDL**: `http://localhost:5236/FacturaService.svc?wsdl` o `https://localhost:7197/FacturaService.svc?wsdl`
 - **Namespace**: `http://tempuri.org/`
+
+**Nota**: Los puertos pueden variar. Verifica los puertos en `Properties/launchSettings.json` o en la consola cuando ejecutes `dotnet run`.
 
 ## Pasos para Configurar SoapUI
 
 ### Opción 1: Importar desde WSDL (Recomendado)
 
-1. Abre SoapUI
-2. Clic en **File > New SOAP Project**
-3. Ingresa el nombre del proyecto: `VentasSOAP`
-4. En **Initial WSDL**, ingresa: `http://localhost:5000/FacturaService.svc?wsdl`
-5. Clic en **OK**
-6. SoapUI generará automáticamente los requests para todas las operaciones
+**IMPORTANTE**: Asegúrate de que el servicio esté corriendo antes de importar el WSDL.
+
+1. Ejecuta el servicio: `dotnet run` (en el directorio del proyecto)
+2. Verifica que el servicio esté corriendo y anota el puerto (aparece en la consola)
+3. Abre SoapUI
+4. Clic en **File > New SOAP Project**
+5. Ingresa el nombre del proyecto: `VentasSOAP`
+6. En **Initial WSDL**, ingresa: `http://localhost:5236/FacturaService.svc?wsdl` (ajusta el puerto si es diferente)
+7. Clic en **OK**
+8. SoapUI generará automáticamente los requests para todas las operaciones
+
+**Si obtienes error "Premature end of file"**:
+- Verifica que el servicio esté corriendo
+- Prueba acceder al WSDL directamente en el navegador: `http://localhost:5236/FacturaService.svc?wsdl`
+- Si ves XML en el navegador, el WSDL está funcionando. Intenta copiar la URL exacta del navegador
+- Si no ves nada o hay error, verifica que el servicio esté configurado correctamente
 
 ### Opción 2: Crear Proyecto Manualmente
 
@@ -28,7 +41,7 @@ Este directorio contiene archivos de ejemplo para probar el servicio SOAP Ventas
 4. Deja el WSDL vacío y clic en **OK**
 5. Clic derecho en el proyecto > **New SOAP Service**
 6. Ingresa el nombre: `FacturaService`
-7. Ingresa la URL: `http://localhost:5000/FacturaService.svc`
+7. Ingresa la URL: `http://localhost:5236/FacturaService.svc` (ajusta el puerto si es diferente)
 8. Clic en **OK**
 
 ## Operaciones Disponibles
@@ -94,12 +107,19 @@ Request para consultar todas las facturas registradas.
 
 ### Error: "Connection refused"
 - Verifica que el servicio esté corriendo: `dotnet run`
-- Verifica que el puerto sea correcto (5000 para HTTP, 5001 para HTTPS)
+- Verifica que el puerto sea correcto (por defecto 5236 para HTTP, 7197 para HTTPS)
+- Revisa el puerto en la consola cuando ejecutas `dotnet run` o en `Properties/launchSettings.json`
 
-### Error: "WSDL not found"
-- Asegúrate de que el servicio esté corriendo
-- Verifica que el WSDL esté habilitado en Program.cs
-- Intenta acceder directamente: `http://localhost:5000/FacturaService.svc?wsdl`
+### Error: "WSDL not found" o "Premature end of file"
+- **Paso 1**: Asegúrate de que el servicio esté corriendo (`dotnet run`)
+- **Paso 2**: Prueba acceder al WSDL directamente en el navegador: `http://localhost:5236/FacturaService.svc?wsdl`
+- **Paso 3**: Si ves XML en el navegador, el WSDL está funcionando. Copia la URL exacta del navegador y úsala en SoapUI
+- **Paso 4**: Si no ves nada o hay error 404, verifica:
+  - Que el servicio esté corriendo
+  - Que el puerto sea correcto
+  - Que la ruta sea `/FacturaService.svc?wsdl`
+- **Paso 5**: Si el problema persiste, intenta usar HTTP en lugar de HTTPS (o viceversa)
+- **Paso 6**: Verifica que `ServiceMetadataBehavior.HttpGetEnabled = true` esté configurado en Program.cs
 
 ### Error: "Namespace mismatch"
 - Verifica que el namespace en los requests sea: `http://tempuri.org/`

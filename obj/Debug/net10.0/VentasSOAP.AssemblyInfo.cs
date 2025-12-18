@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VentasSOAP")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+acaeba518759d0efdf7fc903268467ef208f36e9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+985d4728924f836e8efd3d06ae17fe15275b2ebb")]
 [assembly: System.Reflection.AssemblyProductAttribute("VentasSOAP")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VentasSOAP")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
