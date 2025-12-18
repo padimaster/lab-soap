@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "f1FKcQ1kY1Q=",
+  "dgSpecHash": "zEu82fP3t1g=",
   "success": true,
-  "projectFilePath": "/Users/alexpadilla/projects/avanzadas/SoapApi.csproj",
+  "projectFilePath": "/Users/alexpadilla/projects/avanzadas/VentasSOAP.csproj",
   "expectedPackageFiles": [
     "/Users/alexpadilla/.nuget/packages/corewcf.http/1.8.0/corewcf.http.1.8.0.nupkg.sha512",
     "/Users/alexpadilla/.nuget/packages/corewcf.primitives/1.8.0/corewcf.primitives.1.8.0.nupkg.sha512",

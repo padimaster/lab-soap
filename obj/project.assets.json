@@ -1279,9 +1279,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/alexpadilla/projects/avanzadas/SoapApi.csproj",
-      "projectName": "SoapApi",
-      "projectPath": "/Users/alexpadilla/projects/avanzadas/SoapApi.csproj",
+      "projectUniqueName": "/Users/alexpadilla/projects/avanzadas/VentasSOAP.csproj",
+      "projectName": "VentasSOAP",
+      "projectPath": "/Users/alexpadilla/projects/avanzadas/VentasSOAP.csproj",
       "packagesPath": "/Users/alexpadilla/.nuget/packages/",
       "outputPath": "/Users/alexpadilla/projects/avanzadas/obj/",
       "projectStyle": "PackageReference",
