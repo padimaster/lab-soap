@@ -14,35 +14,35 @@ public class FacturaService : IFactura
 
     public string RegistrarFactura(FacturaDTO factura, DetalleDTO detalle)
     {
-        // Validar datos de entrada
-        if (factura == null)
-        {
-            return "Error: La factura no puede ser nula.";
-        }
-
-        if (detalle == null)
-        {
-            return "Error: El detalle no puede ser nulo.";
-        }
-
-        // Validaciones específicas para facturación ecuatoriana
-        if (string.IsNullOrWhiteSpace(factura.RucEmisor))
-        {
-            return "Error: El RUC del emisor es obligatorio.";
-        }
-
-        if (string.IsNullOrWhiteSpace(factura.NumeroFactura))
-        {
-            return "Error: El número de factura es obligatorio.";
-        }
-
-        if (string.IsNullOrWhiteSpace(factura.RucCliente))
-        {
-            return "Error: El RUC del cliente es obligatorio.";
-        }
-
         try
         {
+            // Validar datos de entrada
+            if (factura == null)
+            {
+                throw new ArgumentNullException(nameof(factura), "La factura no puede ser nula.");
+            }
+
+            if (detalle == null)
+            {
+                throw new ArgumentNullException(nameof(detalle), "El detalle no puede ser nulo.");
+            }
+
+            // Validaciones específicas para facturación ecuatoriana
+            if (string.IsNullOrWhiteSpace(factura.RucEmisor))
+            {
+                throw new ArgumentException("El RUC del emisor es obligatorio.", nameof(factura));
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.NumeroFactura))
+            {
+                throw new ArgumentException("El número de factura es obligatorio.", nameof(factura));
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.RucCliente))
+            {
+                throw new ArgumentException("El RUC del cliente es obligatorio.", nameof(factura));
+            }
+
             // Verificar si existe la factura por número de factura
             if (_repository.ExistePorNumero(factura.NumeroFactura))
             {
@@ -56,7 +56,7 @@ public class FacturaService : IFactura
                     facturaExistente.CalcularTotales();
                 }
                 
-                return $"Detalle agregado a la factura {factura.NumeroFactura} exitosamente.";
+                return $"Detalle agregado a la factura {factura.NumeroFactura} exitosamente. Total actualizado: ${facturaExistente?.Factura.Total:F2}";
             }
             else
             {
@@ -71,12 +71,23 @@ public class FacturaService : IFactura
                 nuevaFactura.CalcularTotales();
                 
                 _repository.Agregar(nuevaFactura);
-                return $"Factura {factura.NumeroFactura} registrada exitosamente con el detalle. Total: ${factura.Total:F2}";
+                return $"Factura {factura.NumeroFactura} registrada exitosamente con el detalle. Subtotal: ${nuevaFactura.Factura.Subtotal:F2}, IVA: ${nuevaFactura.Factura.Iva:F2}, Total: ${nuevaFactura.Factura.Total:F2}";
             }
+        }
+        catch (ArgumentException)
+        {
+            // Re-lanzar ArgumentException para que se propague como SOAP Fault
+            throw;
+        }
+        catch (InvalidOperationException)
+        {
+            // Re-lanzar InvalidOperationException para que se propague como SOAP Fault
+            throw;
         }
         catch (Exception ex)
         {
-            return $"Error al registrar factura: {ex.Message}";
+            // Para otros errores, lanzar una excepción más descriptiva
+            throw new InvalidOperationException($"Error al registrar factura: {ex.Message}. Detalles: {ex.InnerException?.Message ?? "N/A"}", ex);
         }
     }
 
