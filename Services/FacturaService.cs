@@ -16,8 +16,15 @@ public class FacturaService : IFactura
 
     public string RegistrarFactura(FacturaDTO factura, DetalleDTO detalle)
     {
-        _logger?.LogInformation("RegistrarFactura llamado con factura: {NumeroFactura}, detalle: {CodigoProducto}", 
-            factura?.NumeroFactura ?? "null", detalle?.CodigoProducto ?? "null");
+        _logger?.LogInformation("RegistrarFactura llamado");
+        _logger?.LogInformation("Factura recibida - RucEmisor: '{RucEmisor}', NumeroFactura: '{NumeroFactura}', RucCliente: '{RucCliente}'", 
+            factura?.RucEmisor ?? "null", 
+            factura?.NumeroFactura ?? "null", 
+            factura?.RucCliente ?? "null");
+        _logger?.LogInformation("Detalle recibido - CodigoProducto: '{CodigoProducto}', Cantidad: {Cantidad}, PrecioUnitario: {PrecioUnitario}", 
+            detalle?.CodigoProducto ?? "null",
+            detalle?.Cantidad ?? 0,
+            detalle?.PrecioUnitario ?? 0);
         
         try
         {
@@ -40,6 +47,7 @@ public class FacturaService : IFactura
 
             if (string.IsNullOrWhiteSpace(factura.NumeroFactura))
             {
+                _logger?.LogWarning("NumeroFactura está vacío o null. Valor recibido: '{NumeroFactura}'", factura.NumeroFactura ?? "null");
                 throw new ArgumentException("El número de factura es obligatorio.", nameof(factura));
             }
 
