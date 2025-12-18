@@ -17,6 +17,8 @@ builder.Services.AddServiceModelServices();
 builder.Services.AddServiceModelMetadata();
 builder.Services.AddSingleton<IFacturaRepository, FacturaRepository>();
 builder.Services.AddSingleton<IFactura, FacturaService>();
+// Register the concrete service type for CoreWCF DI
+builder.Services.AddSingleton<FacturaService>();
 
 
 var app = builder.Build();
@@ -28,6 +30,7 @@ var app = builder.Build();
 
 app.UseServiceModel(serviceBuilder =>
 {
+    // Configure service with DI support
     serviceBuilder.AddService<FacturaService>(options =>
     {
         // Enable exception details in faults for debugging
