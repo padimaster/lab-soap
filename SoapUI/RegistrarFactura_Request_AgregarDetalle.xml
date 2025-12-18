@@ -10,17 +10,39 @@
             <!-- Información del Emisor (debe coincidir con la factura original) -->
             <tem:RucEmisor>0991234567001</tem:RucEmisor>
             <tem:RazonSocialEmisor>EMPRESA EJEMPLO S.A.</tem:RazonSocialEmisor>
-            <tem:DireccionEmisor>Av. Principal 123, Quito, Pichincha</tem:DireccionEmisor>
+            <tem:DireccionEmisor>Av. Principal 123</tem:DireccionEmisor>
+            <tem:CiudadEmisor>Quito</tem:CiudadEmisor>
+            <tem:ProvinciaEmisor>Pichincha</tem:ProvinciaEmisor>
+            <tem:TelefonoEmisor>02-2345678</tem:TelefonoEmisor>
+            <tem:EmailEmisor>contacto@empresaejemplo.com.ec</tem:EmailEmisor>
+            <tem:ContribuyenteEspecial i:nil="true"/>
+            <tem:ObligadoLlevarContabilidad>true</tem:ObligadoLlevarContabilidad>
             
             <!-- Información del Cliente (debe coincidir con la factura original) -->
+            <tem:TipoIdentificacionCliente>RUC</tem:TipoIdentificacionCliente>
             <tem:RucCliente>1712345678001</tem:RucCliente>
             <tem:NombreCliente>CLIENTE EJEMPLO CÍA. LTDA.</tem:NombreCliente>
-            <tem:DireccionCliente>Calle Secundaria 456, Guayaquil, Guayas</tem:DireccionCliente>
+            <tem:DireccionCliente>Calle Secundaria 456</tem:DireccionCliente>
+            <tem:CiudadCliente>Guayaquil</tem:CiudadCliente>
+            <tem:ProvinciaCliente>Guayas</tem:ProvinciaCliente>
+            <tem:TelefonoCliente>04-5678901</tem:TelefonoCliente>
+            <tem:EmailCliente>contacto@clienteejemplo.com.ec</tem:EmailCliente>
             
             <!-- Información de la Factura (debe ser el mismo número) -->
             <tem:NumeroFactura>001-001-000000001</tem:NumeroFactura>
+            <tem:CodigoEstablecimiento>001</tem:CodigoEstablecimiento>
+            <tem:PuntoEmision>001</tem:PuntoEmision>
+            <tem:Secuencial>000000001</tem:Secuencial>
             <tem:FechaEmision>2024-01-15T10:30:00</tem:FechaEmision>
             <tem:FormaPago>Transferencia</tem:FormaPago>
+            <tem:Moneda>USD</tem:Moneda>
+            
+            <!-- Información de Autorización SRI (opcional para pruebas) -->
+            <tem:NumeroAutorizacion i:nil="true"/>
+            <tem:ClaveAcceso i:nil="true"/>
+            <tem:FechaAutorizacion i:nil="true"/>
+            <tem:Ambiente>PRUEBAS</tem:Ambiente>
+            <tem:TipoEmision>NORMAL</tem:TipoEmision>
             
             <!-- Totales (se recalculan automáticamente) -->
             <tem:Subtotal>0</tem:Subtotal>

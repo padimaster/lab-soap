@@ -5,31 +5,31 @@ namespace VentasSOAP.DTOs;
 [DataContract(Namespace = "http://tempuri.org/")]
 public class DetalleDTO
 {
-    [DataMember]
+    [DataMember(Order = 1)]
     public string CodigoProducto { get; set; } = string.Empty;
 
-    [DataMember]
+    [DataMember(Order = 2)]
     public string Descripcion { get; set; } = string.Empty;
 
-    [DataMember]
+    [DataMember(Order = 3)]
     public decimal Cantidad { get; set; }
 
-    [DataMember]
+    [DataMember(Order = 4)]
     public decimal PrecioUnitario { get; set; }
 
-    [DataMember]
+    [DataMember(Order = 5)]
     public decimal Descuento { get; set; } // Descuento en valor absoluto
 
-    [DataMember]
+    [DataMember(Order = 6)]
     public decimal Subtotal { get; set; } // Cantidad * PrecioUnitario - Descuento
 
-    [DataMember]
-    public decimal PorcentajeIva { get; set; } = 15.00m; // IVA estándar en Ecuador es 52%
+    [DataMember(Order = 7)]
+    public decimal PorcentajeIva { get; set; } = 15.00m; // IVA estándar en Ecuador es 15%
 
-    [DataMember]
+    [DataMember(Order = 8)]
     public decimal ValorIva { get; set; } // Subtotal * (PorcentajeIva / 100)
 
-    [DataMember]
+    [DataMember(Order = 9)]
     public decimal Total { get; set; } // Subtotal + ValorIva
 }
 

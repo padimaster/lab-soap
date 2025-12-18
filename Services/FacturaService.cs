@@ -45,6 +45,26 @@ public class FacturaService : IFactura
                 throw new ArgumentException("El RUC del emisor es obligatorio.", nameof(factura));
             }
 
+            if (string.IsNullOrWhiteSpace(factura.RazonSocialEmisor))
+            {
+                throw new ArgumentException("La razón social del emisor es obligatoria.", nameof(factura));
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.DireccionEmisor))
+            {
+                throw new ArgumentException("La dirección del emisor es obligatoria.", nameof(factura));
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.TelefonoEmisor))
+            {
+                throw new ArgumentException("El teléfono del emisor es obligatorio.", nameof(factura));
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.EmailEmisor))
+            {
+                throw new ArgumentException("El email del emisor es obligatorio.", nameof(factura));
+            }
+
             if (string.IsNullOrWhiteSpace(factura.NumeroFactura))
             {
                 _logger?.LogWarning("NumeroFactura está vacío o null. Valor recibido: '{NumeroFactura}'", factura.NumeroFactura ?? "null");
@@ -53,7 +73,17 @@ public class FacturaService : IFactura
 
             if (string.IsNullOrWhiteSpace(factura.RucCliente))
             {
-                throw new ArgumentException("El RUC del cliente es obligatorio.", nameof(factura));
+                throw new ArgumentException("El RUC/Identificación del cliente es obligatorio.", nameof(factura));
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.NombreCliente))
+            {
+                throw new ArgumentException("El nombre del cliente es obligatorio.", nameof(factura));
+            }
+
+            if (string.IsNullOrWhiteSpace(factura.DireccionCliente))
+            {
+                throw new ArgumentException("La dirección del cliente es obligatoria.", nameof(factura));
             }
 
             // Verificar si existe la factura por número de factura
@@ -80,8 +110,14 @@ public class FacturaService : IFactura
                     Detalles = new List<DetalleDTO> { detalle }
                 };
                 
+                _logger?.LogInformation("Antes de calcular - Cantidad: {Cantidad}, PrecioUnitario: {PrecioUnitario}, Descuento: {Descuento}, PorcentajeIva: {PorcentajeIva}",
+                    detalle.Cantidad, detalle.PrecioUnitario, detalle.Descuento, detalle.PorcentajeIva);
+                
                 // Calcular totales automáticamente
                 nuevaFactura.CalcularTotales();
+                
+                _logger?.LogInformation("Después de calcular - Subtotal: {Subtotal}, IVA: {Iva}, Total: {Total}",
+                    nuevaFactura.Factura.Subtotal, nuevaFactura.Factura.Iva, nuevaFactura.Factura.Total);
                 
                 _repository.Agregar(nuevaFactura);
                 return $"Factura {factura.NumeroFactura} registrada exitosamente con el detalle. Subtotal: ${nuevaFactura.Factura.Subtotal:F2}, IVA: ${nuevaFactura.Factura.Iva:F2}, Total: ${nuevaFactura.Factura.Total:F2}";
