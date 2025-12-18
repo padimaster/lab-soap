@@ -14,7 +14,7 @@ public class FacturaService : IFactura
         _logger = logger;
     }
 
-    public string RegistrarFactura(FacturaDTO factura, DetalleDTO detalle)
+    public AutorizacionResponseDTO RegistrarFactura(FacturaDTO factura, DetalleDTO detalle)
     {
         _logger?.LogInformation("RegistrarFactura llamado");
         _logger?.LogInformation("Factura recibida - RucEmisor: '{RucEmisor}', NumeroFactura: '{NumeroFactura}', RucCliente: '{RucCliente}'", 
@@ -129,7 +129,8 @@ public class FacturaService : IFactura
                     facturaExistente.CalcularTotales();
                 }
                 
-                return $"Detalle agregado a la factura {factura.NumeroFactura} exitosamente. Total actualizado: ${facturaExistente?.Factura.Total:F2}";
+                // Generar respuesta de autorización
+                return GenerarAutorizacionResponse(facturaExistente!);
             }
             else
             {
@@ -150,7 +151,9 @@ public class FacturaService : IFactura
                     nuevaFactura.Factura.Subtotal, nuevaFactura.Factura.Iva, nuevaFactura.Factura.Total);
                 
                 _repository.Agregar(nuevaFactura);
-                return $"Factura {factura.NumeroFactura} registrada exitosamente con el detalle. Subtotal: ${nuevaFactura.Factura.Subtotal:F2}, IVA: ${nuevaFactura.Factura.Iva:F2}, Total: ${nuevaFactura.Factura.Total:F2}";
+                
+                // Generar respuesta de autorización
+                return GenerarAutorizacionResponse(nuevaFactura);
             }
         }
         catch (ArgumentException)
@@ -171,9 +174,170 @@ public class FacturaService : IFactura
         }
     }
 
-    public List<FacturaCompletaDTO> ConsultarFacturas()
+    public List<AutorizacionResponseDTO> ConsultarFacturas()
     {
-        return _repository.ObtenerTodas();
+        _logger?.LogDebug("ConsultarFacturas llamado.");
+        var facturas = _repository.ObtenerTodas();
+        _logger?.LogInformation("Total de facturas encontradas: {Count}", facturas.Count);
+        
+        var resultado = facturas.Select(f => GenerarAutorizacionResponse(f)).ToList();
+        _logger?.LogInformation("Total de autorizaciones generadas: {Count}", resultado.Count);
+        
+        return resultado;
+    }
+
+    private AutorizacionResponseDTO GenerarAutorizacionResponse(FacturaCompletaDTO facturaCompleta)
+    {
+        // Generar número de autorización simulado (49 dígitos)
+        var numeroAutorizacion = GenerarNumeroAutorizacion(facturaCompleta.Factura);
+        
+        // Generar XML de la factura
+        var comprobanteXml = GenerarComprobanteXml(facturaCompleta);
+        
+        return new AutorizacionResponseDTO
+        {
+            Estado = "AUTORIZADO",
+            NumeroAutorizacion = numeroAutorizacion,
+            FechaAutorizacion = DateTime.Now,
+            Ambiente = facturaCompleta.Factura.Ambiente == "PRUEBAS" ? "PRUEBAS" : "PRODUCCIÓN",
+            Comprobante = comprobanteXml,
+            Mensajes = new List<string>()
+        };
+    }
+
+    private string GenerarNumeroAutorizacion(FacturaDTO factura)
+    {
+        if (factura == null)
+            throw new ArgumentNullException(nameof(factura));
+
+        // Generar número de autorización simulado de 49 dígitos
+        // Formato: YYMMDD + RUC (13 dígitos) + TipoDoc (2) + Estab (3) + PtoEmi (3) + Secuencial (9) + CodigoNumerico (8) + TipoEmision (1) + CheckDigit (9)
+        var fecha = factura.FechaEmision;
+        var fechaStr = fecha.ToString("yyMMdd");
+        var ruc = (factura.RucEmisor ?? "").PadLeft(13, '0');
+        if (ruc.Length > 13) ruc = ruc.Substring(ruc.Length - 13);
+        var tipoDoc = "01"; // 01 = Factura
+        var estab = (factura.CodigoEstablecimiento ?? "001").PadLeft(3, '0');
+        if (estab.Length > 3) estab = estab.Substring(estab.Length - 3);
+        var ptoEmi = (factura.PuntoEmision ?? "001").PadLeft(3, '0');
+        if (ptoEmi.Length > 3) ptoEmi = ptoEmi.Substring(ptoEmi.Length - 3);
+        var secuencial = (factura.Secuencial ?? "000000001").PadLeft(9, '0');
+        if (secuencial.Length > 9) secuencial = secuencial.Substring(secuencial.Length - 9);
+        var codigoNumerico = new Random().Next(10000000, 99999999).ToString();
+        var tipoEmision = (factura.TipoEmision ?? "NORMAL") == "NORMAL" ? "1" : "2";
+        var checkDigit = new Random().Next(100000000, 999999999).ToString();
+        
+        return $"{fechaStr}{ruc}{tipoDoc}{estab}{ptoEmi}{secuencial}{codigoNumerico}{tipoEmision}{checkDigit}";
+    }
+
+    private string GenerarComprobanteXml(FacturaCompletaDTO facturaCompleta)
+    {
+        var factura = facturaCompleta.Factura;
+        var detalles = facturaCompleta.Detalles;
+        var sb = new System.Text.StringBuilder();
+        
+        var ambiente = factura.Ambiente == "PRUEBAS" ? "1" : "2";
+        var tipoEmision = factura.TipoEmision == "NORMAL" ? "1" : "2";
+        var obligadoCont = factura.ObligadoLlevarContabilidad ? "SI" : "NO";
+        var tipoIdComprador = factura.TipoIdentificacionCliente == "RUC" ? "04" : "05";
+        var codigoPorcentaje = factura.Iva > 0 ? "2" : "0";
+        var claveAcceso = factura.ClaveAcceso ?? GenerarNumeroAutorizacion(factura);
+        
+        sb.AppendLine("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+        sb.AppendLine("<factura xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" id=\"comprobante\" version=\"1.1.0\">");
+        sb.AppendLine("  <infoTributaria>");
+        sb.AppendLine($"    <ambiente>{ambiente}</ambiente>");
+        sb.AppendLine($"    <tipoEmision>{tipoEmision}</tipoEmision>");
+        sb.AppendLine($"    <razonSocial>{System.Security.SecurityElement.Escape(factura.RazonSocialEmisor)}</razonSocial>");
+        sb.AppendLine($"    <nombreComercial>{System.Security.SecurityElement.Escape(factura.RazonSocialEmisor)}</nombreComercial>");
+        sb.AppendLine($"    <ruc>{factura.RucEmisor}</ruc>");
+        sb.AppendLine($"    <claveAcceso>{claveAcceso}</claveAcceso>");
+        sb.AppendLine("    <codDoc>01</codDoc>");
+        sb.AppendLine($"    <estab>{factura.CodigoEstablecimiento}</estab>");
+        sb.AppendLine($"    <ptoEmi>{factura.PuntoEmision}</ptoEmi>");
+        sb.AppendLine($"    <secuencial>{factura.Secuencial}</secuencial>");
+        sb.AppendLine($"    <dirMatriz>{System.Security.SecurityElement.Escape(factura.DireccionEmisor)}</dirMatriz>");
+        sb.AppendLine("  </infoTributaria>");
+        sb.AppendLine("  <infoFactura>");
+        sb.AppendLine($"    <fechaEmision>{factura.FechaEmision:dd/MM/yyyy}</fechaEmision>");
+        sb.AppendLine($"    <dirEstablecimiento>{System.Security.SecurityElement.Escape(factura.DireccionEmisor)}</dirEstablecimiento>");
+        
+        if (!string.IsNullOrWhiteSpace(factura.ContribuyenteEspecial))
+        {
+            sb.AppendLine($"    <contribuyenteEspecial>{factura.ContribuyenteEspecial}</contribuyenteEspecial>");
+        }
+        
+        sb.AppendLine($"    <obligadoContabilidad>{obligadoCont}</obligadoContabilidad>");
+        sb.AppendLine($"    <tipoIdentificacionComprador>{tipoIdComprador}</tipoIdentificacionComprador>");
+        sb.AppendLine($"    <razonSocialComprador>{System.Security.SecurityElement.Escape(factura.NombreCliente)}</razonSocialComprador>");
+        sb.AppendLine($"    <identificacionComprador>{factura.RucCliente}</identificacionComprador>");
+        sb.AppendLine($"    <totalSinImpuestos>{factura.Subtotal:F2}</totalSinImpuestos>");
+        sb.AppendLine("    <totalDescuento>0.00</totalDescuento>");
+        sb.AppendLine("    <totalConImpuestos>");
+        sb.AppendLine("      <totalImpuesto>");
+        sb.AppendLine("        <codigo>2</codigo>");
+        sb.AppendLine($"        <codigoPorcentaje>{codigoPorcentaje}</codigoPorcentaje>");
+        sb.AppendLine($"        <baseImponible>{factura.Subtotal:F2}</baseImponible>");
+        sb.AppendLine($"        <valor>{factura.Iva:F2}</valor>");
+        sb.AppendLine("      </totalImpuesto>");
+        sb.AppendLine("    </totalConImpuestos>");
+        sb.AppendLine("    <propina>0.00</propina>");
+        sb.AppendLine($"    <importeTotal>{factura.Total:F2}</importeTotal>");
+        sb.AppendLine($"    <moneda>{factura.Moneda}</moneda>");
+        sb.AppendLine("    <pagos>");
+        sb.AppendLine("      <pago>");
+        sb.AppendLine("        <formaPago>20</formaPago>");
+        sb.AppendLine($"        <total>{factura.Total:F2}</total>");
+        sb.AppendLine("        <plazo>0</plazo>");
+        sb.AppendLine("        <unidadTiempo>Días</unidadTiempo>");
+        sb.AppendLine("      </pago>");
+        sb.AppendLine("    </pagos>");
+        sb.AppendLine("  </infoFactura>");
+        sb.AppendLine("  <detalles>");
+
+        foreach (var detalle in detalles)
+        {
+            var codPorcDetalle = detalle.ValorIva > 0 ? "2" : "0";
+            sb.AppendLine("    <detalle>");
+            sb.AppendLine($"      <codigoPrincipal>{System.Security.SecurityElement.Escape(detalle.CodigoProducto)}</codigoPrincipal>");
+            sb.AppendLine("      <codigoAuxiliar>0</codigoAuxiliar>");
+            sb.AppendLine($"      <descripcion>{System.Security.SecurityElement.Escape(detalle.Descripcion)}</descripcion>");
+            sb.AppendLine($"      <cantidad>{detalle.Cantidad:F6}</cantidad>");
+            sb.AppendLine($"      <precioUnitario>{detalle.PrecioUnitario:F6}</precioUnitario>");
+            sb.AppendLine($"      <descuento>{detalle.Descuento:F2}</descuento>");
+            sb.AppendLine($"      <precioTotalSinImpuesto>{detalle.Subtotal:F2}</precioTotalSinImpuesto>");
+            sb.AppendLine("      <impuestos>");
+            sb.AppendLine("        <impuesto>");
+            sb.AppendLine("          <codigo>2</codigo>");
+            sb.AppendLine($"          <codigoPorcentaje>{codPorcDetalle}</codigoPorcentaje>");
+            sb.AppendLine($"          <tarifa>{detalle.PorcentajeIva:F2}</tarifa>");
+            sb.AppendLine($"          <baseImponible>{detalle.Subtotal:F2}</baseImponible>");
+            sb.AppendLine($"          <valor>{detalle.ValorIva:F4}</valor>");
+            sb.AppendLine("        </impuesto>");
+            sb.AppendLine("      </impuestos>");
+            sb.AppendLine("    </detalle>");
+        }
+
+        sb.AppendLine("  </detalles>");
+        sb.AppendLine("  <infoAdicional>");
+
+        if (!string.IsNullOrWhiteSpace(factura.DireccionCliente))
+        {
+            sb.AppendLine($"    <campoAdicional nombre=\"Dirección\">{System.Security.SecurityElement.Escape(factura.DireccionCliente)}</campoAdicional>");
+        }
+        if (!string.IsNullOrWhiteSpace(factura.TelefonoCliente))
+        {
+            sb.AppendLine($"    <campoAdicional nombre=\"Teléfono\">{System.Security.SecurityElement.Escape(factura.TelefonoCliente)}</campoAdicional>");
+        }
+        if (!string.IsNullOrWhiteSpace(factura.EmailCliente))
+        {
+            sb.AppendLine($"    <campoAdicional nombre=\"Mail\">{System.Security.SecurityElement.Escape(factura.EmailCliente)}</campoAdicional>");
+        }
+
+        sb.AppendLine("  </infoAdicional>");
+        sb.AppendLine("</factura>");
+
+        return sb.ToString();
     }
 }
 

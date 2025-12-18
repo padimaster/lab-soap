@@ -7,9 +7,9 @@ namespace VentasSOAP.Services;
 public interface IFactura
 {
     [OperationContract]
-    string RegistrarFactura(FacturaDTO factura, DetalleDTO detalle);
+    AutorizacionResponseDTO RegistrarFactura(FacturaDTO factura, DetalleDTO detalle);
 
     [OperationContract]
-    List<FacturaCompletaDTO> ConsultarFacturas();
+    List<AutorizacionResponseDTO> ConsultarFacturas();
 }
 

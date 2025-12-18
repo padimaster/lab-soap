@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" 
+               xmlns:tem="http://tempuri.org/">
+   <soap:Header/>
+   <soap:Body>
+      <tem:RegistrarFactura>
+         <tem:factura>
+            <!-- Información del Emisor -->
+            <tem:RucEmisor>0991234567001</tem:RucEmisor>
+            <tem:RazonSocialEmisor>EMPRESA EJEMPLO S.A.</tem:RazonSocialEmisor>
+            <tem:DireccionEmisor>Av. Principal 123</tem:DireccionEmisor>
+            <tem:CiudadEmisor>Quito</tem:CiudadEmisor>
+            <tem:ProvinciaEmisor>Pichincha</tem:ProvinciaEmisor>
+            <tem:TelefonoEmisor>02-2345678</tem:TelefonoEmisor>
+            <tem:EmailEmisor>contacto@empresaejemplo.com.ec</tem:EmailEmisor>
+            <tem:ContribuyenteEspecial i:nil="true"/>
+            <tem:ObligadoLlevarContabilidad>true</tem:ObligadoLlevarContabilidad>
+            
+            <!-- Información del Cliente -->
+            <tem:TipoIdentificacionCliente>RUC</tem:TipoIdentificacionCliente>
+            <tem:RucCliente>1712345678001</tem:RucCliente>
+            <tem:NombreCliente>CLIENTE EJEMPLO CÍA. LTDA.</tem:NombreCliente>
+            <tem:DireccionCliente>Calle Secundaria 456</tem:DireccionCliente>
+            <tem:CiudadCliente>Guayaquil</tem:CiudadCliente>
+            <tem:ProvinciaCliente>Guayas</tem:ProvinciaCliente>
+            <tem:TelefonoCliente>04-5678901</tem:TelefonoCliente>
+            <tem:EmailCliente>contacto@clienteejemplo.com.ec</tem:EmailCliente>
+            
+            <!-- Información de la Factura -->
+            <!-- NOTA: Cambiar el número de factura para crear una nueva factura -->
+            <tem:NumeroFactura>001-001-000000002</tem:NumeroFactura>
+            <tem:CodigoEstablecimiento>001</tem:CodigoEstablecimiento>
+            <tem:PuntoEmision>001</tem:PuntoEmision>
+            <tem:Secuencial>000000002</tem:Secuencial>
+            <tem:FechaEmision>2024-01-16T10:30:00</tem:FechaEmision>
+            <tem:FormaPago>Efectivo</tem:FormaPago>
+            <tem:Moneda>USD</tem:Moneda>
+            
+            <!-- Información de Autorización SRI (opcional para pruebas) -->
+            <tem:NumeroAutorizacion i:nil="true"/>
+            <tem:ClaveAcceso i:nil="true"/>
+            <tem:FechaAutorizacion i:nil="true"/>
+            <tem:Ambiente>PRUEBAS</tem:Ambiente>
+            <tem:TipoEmision>NORMAL</tem:TipoEmision>
+            
+            <!-- Totales (se calculan automáticamente) -->
+            <tem:Subtotal>0</tem:Subtotal>
+            <tem:Iva>0</tem:Iva>
+            <tem:Total>0</tem:Total>
+         </tem:factura>
+         <tem:detalle>
+            <tem:CodigoProducto>PROD-002</tem:CodigoProducto>
+            <tem:Descripcion>Mouse Inalámbrico Logitech MX Master 3</tem:Descripcion>
+            <tem:Cantidad>5</tem:Cantidad>
+            <tem:PrecioUnitario>89.99</tem:PrecioUnitario>
+            <tem:Descuento>0</tem:Descuento>
+            <tem:Subtotal>0</tem:Subtotal>
+            <tem:PorcentajeIva>15.00</tem:PorcentajeIva>
+            <tem:ValorIva>0</tem:ValorIva>
+            <tem:Total>0</tem:Total>
+         </tem:detalle>
+      </tem:RegistrarFactura>
+   </soap:Body>
+</soap:Envelope>
+
