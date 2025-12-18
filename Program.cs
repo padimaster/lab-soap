@@ -13,11 +13,15 @@ builder.Services.AddServiceModelMetadata();
 builder.Services.AddSingleton<IFacturaRepository, FacturaRepository>();
 builder.Services.AddSingleton<IFactura, FacturaService>();
 
+// Add ServiceDebugBehavior for exception details
+builder.Services.AddSingleton<CoreWCF.Description.ServiceDebugBehavior>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline
-// Note: UseHttpsRedirection should be before UseServiceModel for SOAP services
-app.UseHttpsRedirection();
+// Note: HTTPS redirection disabled for SOAP services to avoid issues
+// Uncomment the line below if you need HTTPS redirection
+// app.UseHttpsRedirection();
 
 app.UseServiceModel(serviceBuilder =>
 {
@@ -32,6 +36,10 @@ app.UseServiceModel(serviceBuilder =>
     var serviceMetadataBehavior = app.Services.GetRequiredService<ServiceMetadataBehavior>();
     serviceMetadataBehavior.HttpGetEnabled = true;
     serviceMetadataBehavior.HttpsGetEnabled = true;
+    
+    // Enable exception details in faults for debugging
+    var serviceDebugBehavior = app.Services.GetRequiredService<CoreWCF.Description.ServiceDebugBehavior>();
+    serviceDebugBehavior.IncludeExceptionDetailInFaults = true;
 });
 
 app.Run();
